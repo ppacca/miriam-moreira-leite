@@ -480,6 +480,10 @@ export const SITE_CONTENT = {
               url: 'https://busca-cv-lattes.cnpq.br/curriculo/5181395079788133',
             },
             {
+              label: 'Wikipédia — Verbete biográfico "Miriam Moreira Leite"',
+              url: 'https://pt.wikipedia.org/wiki/Miriam_Moreira_Leite',
+            },
+            {
               label: 'SciELO — Artigos, resenhas e homenagens',
               url: 'https://search.scielo.org/?q=%22Miriam+Lifchitz+Moreira+Leite%22',
             },
@@ -981,6 +985,10 @@ export const SITE_CONTENT = {
             {
               label: 'Official CNPq Lattes CV (ID 5181395079788133)',
               url: 'https://busca-cv-lattes.cnpq.br/curriculo/5181395079788133',
+            },
+            {
+              label: 'Wikipedia (PT) — "Miriam Moreira Leite" biographical entry',
+              url: 'https://pt.wikipedia.org/wiki/Miriam_Moreira_Leite',
             },
             {
               label: 'SciELO — Articles, book reviews & tributes',
