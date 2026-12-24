@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Miriam Lifchitz Moreira Leite — Archival Editorial Design Tokens
+   Aesthetic: Museum Monograph & Historical Catalog (Warm Paper & Sepia Ink)
+   ========================================================================== */
+
+:root {
+  /* Paper & Surfaces */
+  --paper-ground: #f6f2ea;
+  --paper-card: #fbf9f4;
+  --paper-dossier: #ede6d8;
+  --paper-inset: #e5dccb;
+  --paper-elevated: #fffdf9;
+
+  /* Ink Hierarchy */
+  --ink-primary: #1f1b18;
+  --ink-secondary: #4e453d;
+  --ink-muted: #766b5f;
+  --ink-faint: #9b8f82;
+
+  /* Archival Accents */
+  --accent-burgundy: #7a2e2b;
+  --accent-burgundy-soft: rgba(122, 46, 43, 0.09);
+  --accent-burgundy-hover: #5e2220;
+  --accent-ochre: #8b6a3e;
+  --accent-ochre-soft: rgba(139, 106, 62, 0.12);
+  --accent-slate: #3b4a54;
+
+  /* Monograph Book Plate Tones */
+  --plate-photo: #2b2723;
+  --plate-feminism: #642a28;
+  --plate-travel: #354743;
+  --plate-history: #4a3f35;
+  --plate-fiction: #52404f;
+  --plate-theater: #5c342b;
+
+  /* Rules & Borders */
+  --rule-hairline: rgba(31, 27, 24, 0.13);
+  --rule-medium: rgba(31, 27, 24, 0.24);
+  --rule-strong: rgba(31, 27, 24, 0.65);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Newsreader', 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & Layout */
+  --container-max: 1180px;
+  --container-reading: 760px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-gap: clamp(4.5rem, 8vw, 7.5rem);
+
+  /* Radii (crisp archival edges, minimal softness) */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(31, 27, 24, 0.04), 0 8px 24px rgba(31, 27, 24, 0.04);
+  --shadow-plate: 0 6px 18px rgba(31, 27, 24, 0.14), 0 1px 3px rgba(31, 27, 24, 0.1);
+  --shadow-modal: 0 24px 64px rgba(24, 20, 17, 0.24), 0 4px 16px rgba(24, 20, 17, 0.1);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 160ms var(--ease-editorial);
+  --transition-base: 260ms var(--ease-editorial);
+}
