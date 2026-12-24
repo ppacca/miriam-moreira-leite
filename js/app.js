@@ -148,9 +148,13 @@ function renderStaticChrome() {
     'theater-dedication-cite': copy.theater.dedicationCite,
     'playbill-kicker': copy.theater.playbillKicker,
     'playbill-heading': copy.theater.playbillHeading,
+    'theater-dossier-title': copy.theater.scrapbookDossier.title,
+    'theater-dossier-credit': copy.theater.scrapbookDossier.credit,
     'themes-index': copy.themesSection.index,
     'themes-title': copy.themesSection.title,
     'themes-intro': copy.themesSection.intro,
+    'craft-dossier-title': copy.themesSection.craftDossier.title,
+    'craft-dossier-credit': copy.themesSection.craftDossier.credit,
     'catalog-index': copy.catalog.index,
     'catalog-title': copy.catalog.title,
     'catalog-intro': copy.catalog.intro,
@@ -237,13 +241,20 @@ function renderStaticChrome() {
       .join('');
   }
 
-  // Archival Photo Dossier Plates
-  const platesEl = document.getElementById('photo-plates-grid');
-  if (platesEl && copy.biography.photoDossier) {
-    platesEl.innerHTML = copy.biography.photoDossier.plates
+  function renderPlates(mountId, plates) {
+    const el = document.getElementById(mountId);
+    if (!el || !plates) return;
+    el.innerHTML = plates
       .map(
         (plate) => `
-        <figure class="photo-plate">
+        <figure
+          class="photo-plate"
+          tabindex="0"
+          data-lightbox-src="${escapeHtml(plate.src)}"
+          data-lightbox-fig="${escapeHtml(plate.fig)}"
+          data-lightbox-caption="${escapeHtml(plate.caption)}"
+          data-lightbox-alt="${escapeHtml(plate.alt)}"
+        >
           <div class="photo-plate-frame">
             <img src="${escapeHtml(plate.src)}" alt="${escapeHtml(plate.alt)}" loading="lazy" />
           </div>
@@ -254,6 +265,21 @@ function renderStaticChrome() {
         </figure>`
       )
       .join('');
+  }
+
+  // Archival Photo Dossier Plates
+  renderPlates('photo-plates-grid', copy.biography.photoDossier?.plates);
+  renderPlates('theater-plates-grid', copy.theater.scrapbookDossier?.plates);
+  renderPlates('craft-plates-grid', copy.themesSection.craftDossier?.plates);
+
+  // Also enable click-to-enlarge on the main Theater stage plate
+  const stagePlateEl = document.querySelector('.stage-plate');
+  if (stagePlateEl) {
+    stagePlateEl.dataset.lightboxSrc = 'assets/images/miriam-teatro-baile-dos-ladroes.jpg';
+    stagePlateEl.dataset.lightboxFig = copy.theater.stageFig;
+    stagePlateEl.dataset.lightboxCaption = copy.theater.stageCaption;
+    stagePlateEl.dataset.lightboxAlt = copy.theater.stageAlt;
+    stagePlateEl.setAttribute('tabindex', '0');
   }
 
   // Theater section prose, playbill, and links
@@ -300,6 +326,21 @@ function renderStaticChrome() {
         (item) => `
         <article class="theme-card">
           <div>
+            ${
+              item.image
+                ? `
+              <div
+                class="theme-vignette"
+                tabindex="0"
+                data-lightbox-src="${escapeHtml(item.image)}"
+                data-lightbox-fig="${escapeHtml(item.num)}"
+                data-lightbox-caption="${escapeHtml(item.title)} — ${escapeHtml(item.imageAlt)}"
+                data-lightbox-alt="${escapeHtml(item.imageAlt)}"
+              >
+                <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt)}" loading="lazy" />
+              </div>`
+                : ''
+            }
             <span class="theme-num">${escapeHtml(item.num)}</span>
             <h3 class="theme-title">${escapeHtml(item.title)}</h3>
             <p class="theme-desc">${escapeHtml(item.desc)}</p>
@@ -597,6 +638,31 @@ function closeWorkModal() {
   }
 }
 
+function openLightbox({ src, fig, caption, alt }) {
+  const box = document.getElementById('photo-lightbox');
+  const img = document.getElementById('lightbox-img');
+  const figEl = document.getElementById('lightbox-fig');
+  const capEl = document.getElementById('lightbox-caption');
+  if (!box || !img) return;
+  img.src = src;
+  img.alt = alt || caption || '';
+  if (figEl) figEl.textContent = fig || '';
+  if (capEl) capEl.textContent = caption || '';
+  box.classList.add('is-open');
+  box.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  const closeBtn = box.querySelector('.lightbox-close');
+  if (closeBtn) closeBtn.focus();
+}
+
+function closeLightbox() {
+  const box = document.getElementById('photo-lightbox');
+  if (!box) return;
+  box.classList.remove('is-open');
+  box.setAttribute('aria-hidden', 'true');
+  if (!state.activeWorkId) document.body.style.overflow = '';
+}
+
 function renderModalContent(work) {
   const copy = t();
   const modalCopy = copy.modal;
@@ -748,6 +814,17 @@ function bindEvents() {
       return;
     }
 
+    const lightboxTrigger = event.target.closest('[data-lightbox-src]');
+    if (lightboxTrigger) {
+      openLightbox({
+        src: lightboxTrigger.dataset.lightboxSrc,
+        fig: lightboxTrigger.dataset.lightboxFig,
+        caption: lightboxTrigger.dataset.lightboxCaption,
+        alt: lightboxTrigger.dataset.lightboxAlt,
+      });
+      return;
+    }
+
     const fmtBtn = event.target.closest('[data-cit-fmt]');
     if (fmtBtn && state.activeWorkId) {
       state.citationFormat = fmtBtn.dataset.citFmt;
@@ -770,15 +847,31 @@ function bindEvents() {
     }
   });
 
-  // Keyboard activation for table rows
+  // Keyboard activation for table rows & lightbox plates
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && state.activeWorkId) {
-      closeWorkModal();
-      return;
+    if (event.key === 'Escape') {
+      const box = document.getElementById('photo-lightbox');
+      if (box && box.classList.contains('is-open')) {
+        closeLightbox();
+        return;
+      }
+      if (state.activeWorkId) {
+        closeWorkModal();
+        return;
+      }
     }
     if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('tr[data-open-work]')) {
       event.preventDefault();
       openWorkModal(event.target.dataset.openWork);
+    }
+    if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('[data-lightbox-src]')) {
+      event.preventDefault();
+      openLightbox({
+        src: event.target.dataset.lightboxSrc,
+        fig: event.target.dataset.lightboxFig,
+        caption: event.target.dataset.lightboxCaption,
+        alt: event.target.dataset.lightboxAlt,
+      });
     }
   });
 
@@ -828,7 +921,7 @@ function bindEvents() {
     });
   }
 
-  // Modal close handlers
+  // Modal & lightbox close handlers
   const backdrop = document.getElementById('work-modal');
   if (backdrop) {
     backdrop.addEventListener('click', (e) => {
@@ -836,6 +929,15 @@ function bindEvents() {
     });
     const closeBtn = backdrop.querySelector('.modal-close');
     if (closeBtn) closeBtn.addEventListener('click', closeWorkModal);
+  }
+
+  const lightbox = document.getElementById('photo-lightbox');
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    const closeBtn = lightbox.querySelector('.lightbox-close');
+    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
   }
 }
 

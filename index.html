@@ -198,6 +198,15 @@
               <div class="playbill-footer" id="playbill-links"></div>
             </aside>
           </div>
+
+          <!-- Archival Theater Scrapbook Plates -->
+          <div class="photo-dossier">
+            <div class="photo-dossier-header">
+              <h3 class="photo-dossier-title" id="theater-dossier-title">Álbum de Recorte sobre Teatro (1945–1948)</h3>
+              <p class="photo-dossier-credit" id="theater-dossier-credit"></p>
+            </div>
+            <div class="photo-plates-grid" id="theater-plates-grid"></div>
+          </div>
         </div>
       </section>
 
@@ -206,13 +215,22 @@
         <div class="container">
           <header class="section-header">
             <div>
-              <span class="section-index" id="themes-index">Seção II</span>
+              <span class="section-index" id="themes-index">Seção III</span>
               <h2 class="section-title" id="themes-title">Eixos de Pesquisa</h2>
             </div>
             <p class="section-intro" id="themes-intro"></p>
           </header>
 
           <div class="themes-grid" id="themes-grid"></div>
+
+          <!-- Research Craft Archival Plates -->
+          <div class="photo-dossier">
+            <div class="photo-dossier-header">
+              <h3 class="photo-dossier-title" id="craft-dossier-title">O Ofício do Arquivo</h3>
+              <p class="photo-dossier-credit" id="craft-dossier-credit"></p>
+            </div>
+            <div class="photo-plates-grid photo-plates-grid--two" id="craft-plates-grid"></div>
+          </div>
         </div>
       </section>
 
@@ -311,6 +329,25 @@
         <button type="button" class="modal-close" aria-label="Close">&times;</button>
         <div id="modal-body"></div>
       </div>
+    </div>
+
+    <!-- Archival Photogram Lightbox -->
+    <div
+      class="lightbox-backdrop"
+      id="photo-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photogram viewer"
+      aria-hidden="true"
+    >
+      <figure class="lightbox-figure">
+        <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+        <figcaption class="lightbox-caption">
+          <span class="photo-fig-num" id="lightbox-fig"></span>
+          <span class="photo-fig-caption" id="lightbox-caption"></span>
+        </figcaption>
+      </figure>
     </div>
 
     <script type="module" src="js/app.js"></script>
